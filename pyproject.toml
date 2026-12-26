@@ -12,6 +12,7 @@ dev = [
     "jupyter>=1.1.1",
     "pandas>=3.1.2",
     "ruff>=0.17.8",
+    "sqlfluff>=4.6.1",
 ]
 
 [tool.ruff]
@@ -19,3 +20,23 @@ line-length = 100
 
 [tool.ruff.lint]
 extend-select = ["I"]
+
+[tool.sqlfluff.core]
+dialect = "postgres"
+templater = "raw"
+max_line_length = 100
+
+[tool.sqlfluff.rules.capitalisation.keywords]
+capitalisation_policy = "upper"
+
+[tool.sqlfluff.rules.capitalisation.functions]
+extended_capitalisation_policy = "upper"
+
+[tool.sqlfluff.rules.capitalisation.types]
+extended_capitalisation_policy = "upper"
+
+[tool.sqlfluff.rules.capitalisation.identifiers]
+extended_capitalisation_policy = "lower"
+
+[tool.sqlfluff.rules.convention.casting_style]
+preferred_type_casting_style = "shorthand"

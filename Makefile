@@ -18,7 +18,9 @@ schemas:
 format:
 	uv run ruff check --fix .
 	uv run ruff format .
+	uv run sqlfluff fix sql/
 
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
+	uv run sqlfluff lint sql/
