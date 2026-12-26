@@ -1,0 +1,21 @@
+[project]
+name = "flight-delay-analysis"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "psycopg[binary]>=3.3.11",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pandas>=3.1.2",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["I"]
